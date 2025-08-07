@@ -1,0 +1,101 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vista Rent A Car</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css">
+
+</head>
+<body>
+    <div class="container my-5">
+            <h1>list of clients</h1>
+           <a class="btn btn-primary" href="/vista/create.php" role="button"> New client</a><br>
+           <table class="table">
+                <thead>
+                   <tr>
+                       <th>ID</th>
+                       <th>Name</th>
+                       <th>Email</th>
+                       <th>Phone</th>
+                       <th>Address</th>
+                       <th>Created At</th>
+                       <th>Action</th>
+                   </tr>
+                </thead>
+                <tbody>
+                    <!--connect to the database-->
+                    <?php
+                    $servername = "localhost";
+                    $username = "root";
+                    $password = "";
+                    //stablish the connection of the database
+                    $database = "vista";
+
+                    //create connection
+                    $connection = new mysqli($servername, $username, $password, $database);
+
+                    //check connection
+                    if ($connection->connect_error) {
+                        die("Connection failed: " . $connection->connect_error);
+                    }
+
+                    //read all row from database table
+                    $sql = " SELECT * FROM  clients";
+                    $result = $connection->query($sql);
+
+                    if (!$result) {
+                            die("Invalid query: " . $connection->error);
+                        }
+                    // read data of each row
+                    while($row = $result->fetch_assoc()) {
+                        echo "
+                          <tr>
+                        <td>$row[id]</td>
+                        <td>$row[name]</td>
+                        <td>$row[email]</td>
+                        <td>$row[phone]</td>
+                        <td>$row[address]</td>
+                        <td>$row[created_at]08/02/2025</td>
+                        <td>
+                            <a class='btn btn-primary btn-sm' href='/vista/edit.php?id=$row[id]'>Edit</a>
+                             <a class='btn btn-danger btn-sm' href='/vista/delete.php?id=$row[id]'>Delete</a>
+                        </td>
+                    </tr>
+                        ";
+                    }    
+                    ?>
+                  
+                </tbody>
+           </table>
+    </div>
+
+</body>
+</html>
+
+
+
+  id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+   name VARCHAR (100) NOT NULL,
+   email VARCHAR (200) NOT NULL UNIQUE,
+   phone VARCHAR(20) NULL,
+   address VARCHAR(200) NULL,
+   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+
+('Juan Thugs', 'juanthugs@gmail.com', '0911111111', 'Mabayuan, Olongapo City'),
+('Dubi Man', 'fubiman@gmail.com', '09123456789', 'Sta.Rita, Olongapo City'),
+('Boo Gie', 'boogiee@gmail.com', '0933333333', 'Asinan, Olongapo City'),
+('Reg Giee', 'reggiee@gmail.com', '0944444444', 'Gordon Heights, Olongapo City'),
+('Ris Ezz', 'rizz.zz@gmail.com', '09555555555', 'Pag-asa, Olongapo City'),
+('Blip Phie', 'blip.phie@gmail.com', '09666666666', 'Baretto, Olongapo City'),
+
+
+<?php
+for($y=-1;$y<10;--$y)
+{
+print$y;
+}
+?>
+
